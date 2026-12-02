@@ -1,0 +1,596 @@
+{
+  "version": 1,
+  "description": "Shared by laravel-turkiye-kargo (Rust) and ozkanozcan/laravel-turkiye-kargo (PHP). Verified templates and sources: data/SOURCES.md. Confidence is an integer percent.",
+  "carriers": [
+    {
+      "code": "yurtici",
+      "name": "Yurtiçi Kargo",
+      "website": "https://www.yurticikargo.com",
+      "tracking_template": "https://www.yurticikargo.com/tr/online-servisler/gonderi-sorgula?code={number}",
+      "prefill": true,
+      "driver_status": "planned"
+    },
+    {
+      "code": "aras",
+      "name": "Aras Kargo",
+      "website": "https://www.araskargo.com.tr",
+      "tracking_template": "https://kargotakip.araskargo.com.tr/mainpage.aspx?code={number}",
+      "prefill": true,
+      "driver_status": "planned"
+    },
+    {
+      "code": "mng",
+      "name": "MNG Kargo (DHL eCommerce Türkiye)",
+      "website": "https://www.dhlecommerce.com.tr",
+      "tracking_template": "https://www.dhlecommerce.com.tr/gonderitakip",
+      "prefill": false,
+      "driver_status": "planned"
+    },
+    {
+      "code": "ptt",
+      "name": "PTT Kargo",
+      "website": "https://www.ptt.gov.tr",
+      "tracking_template": "https://www.ptt.gov.tr/",
+      "prefill": false,
+      "driver_status": "planned"
+    },
+    {
+      "code": "surat",
+      "name": "Sürat Kargo",
+      "website": "https://www.suratkargo.com.tr",
+      "tracking_template": "https://www.suratkargo.com.tr/KargoTakip/",
+      "prefill": false,
+      "driver_status": "planned"
+    },
+    {
+      "code": "ups_tr",
+      "name": "UPS Türkiye",
+      "website": "https://www.ups.com",
+      "tracking_template": "https://www.ups.com/track?loc=tr_TR&tracknum={number}",
+      "prefill": true,
+      "driver_status": "planned"
+    },
+    {
+      "code": "hepsijet",
+      "name": "HepsiJET",
+      "website": "https://www.hepsijet.com",
+      "tracking_template": null,
+      "prefill": null,
+      "driver_status": "planned"
+    },
+    {
+      "code": "kolaygelsin",
+      "name": "Kolay Gelsin",
+      "website": "https://kolaygelsin.com",
+      "tracking_template": "https://kolaygelsin.com/tracking",
+      "prefill": false,
+      "driver_status": "planned"
+    },
+    {
+      "code": "sendeo",
+      "name": "Sendeo",
+      "website": "https://www.sendeo.com.tr",
+      "tracking_template": null,
+      "prefill": null,
+      "driver_status": "planned"
+    },
+    {
+      "code": "trendyol_express",
+      "name": "Trendyol Express",
+      "website": "https://trendyolexpress.com",
+      "tracking_template": "https://kargotakip.trendyol.com/?orderNumber={number}",
+      "prefill": true,
+      "driver_status": "planned"
+    }
+  ],
+  "normalize": [
+    {
+      "input": "1z 999 aa1 0123456784",
+      "expected": "1Z999AA10123456784"
+    },
+    {
+      "input": "  1234567890\n",
+      "expected": "1234567890"
+    },
+    {
+      "input": "12 34\t56 78\r\n90",
+      "expected": "1234567890"
+    },
+    {
+      "input": "abc",
+      "expected": "ABC"
+    },
+    {
+      "input": "ab",
+      "expected": null
+    },
+    {
+      "input": "",
+      "expected": null
+    },
+    {
+      "input": "   ",
+      "expected": null
+    },
+    {
+      "input": "1111111111111111111111111111111111111111",
+      "expected": "1111111111111111111111111111111111111111"
+    },
+    {
+      "input": "11111111111111111111111111111111111111111",
+      "expected": null
+    },
+    {
+      "input": "123-456",
+      "expected": null
+    },
+    {
+      "input": "123 456",
+      "expected": null
+    },
+    {
+      "input": "Ş123456",
+      "expected": null
+    },
+    {
+      "input": "12345!",
+      "expected": null
+    },
+    {
+      "input": "rr123456789tr",
+      "expected": "RR123456789TR"
+    }
+  ],
+  "url": [
+    {
+      "carrier": "yurtici",
+      "number": "1234567890",
+      "expected": "https://www.yurticikargo.com/tr/online-servisler/gonderi-sorgula?code=1234567890",
+      "name": "yurtici '1234567890'"
+    },
+    {
+      "carrier": "yurtici",
+      "number": " 1234 5678 90 ",
+      "expected": "https://www.yurticikargo.com/tr/online-servisler/gonderi-sorgula?code=1234567890",
+      "name": "yurtici spaces are removed"
+    },
+    {
+      "carrier": "aras",
+      "number": "1234567890123",
+      "expected": "https://kargotakip.araskargo.com.tr/mainpage.aspx?code=1234567890123",
+      "name": "aras '1234567890123'"
+    },
+    {
+      "carrier": "mng",
+      "number": "123456789012",
+      "expected": "https://www.dhlecommerce.com.tr/gonderitakip",
+      "name": "mng page without number (no prefill)"
+    },
+    {
+      "carrier": "ptt",
+      "number": "RR123456789TR",
+      "expected": "https://www.ptt.gov.tr/",
+      "name": "ptt page without number (no prefill)"
+    },
+    {
+      "carrier": "ptt",
+      "number": "rr123456789tr",
+      "expected": "https://www.ptt.gov.tr/",
+      "name": "ptt 'rr123456789tr'"
+    },
+    {
+      "carrier": "surat",
+      "number": "1234567890",
+      "expected": "https://www.suratkargo.com.tr/KargoTakip/",
+      "name": "surat page without number (no prefill)"
+    },
+    {
+      "carrier": "ups_tr",
+      "number": "1z999aa10123456784",
+      "expected": "https://www.ups.com/track?loc=tr_TR&tracknum=1Z999AA10123456784",
+      "name": "ups_tr is upper-cased"
+    },
+    {
+      "carrier": "kolaygelsin",
+      "number": "1234567890",
+      "expected": "https://kolaygelsin.com/tracking",
+      "name": "kolaygelsin page without number (no prefill)"
+    },
+    {
+      "carrier": "trendyol_express",
+      "number": "7770000000001",
+      "expected": "https://kargotakip.trendyol.com/?orderNumber=7770000000001",
+      "name": "trendyol_express '7770000000001'"
+    },
+    {
+      "carrier": "hepsijet",
+      "number": "1234567890",
+      "expected": null,
+      "name": "hepsijet has no verified page"
+    },
+    {
+      "carrier": "sendeo",
+      "number": "1234567890",
+      "expected": null,
+      "name": "sendeo has no verified page"
+    },
+    {
+      "carrier": "yurtici",
+      "number": "",
+      "expected": null,
+      "name": "yurtici empty number"
+    },
+    {
+      "carrier": "yurtici",
+      "number": "12",
+      "expected": null,
+      "name": "yurtici too short"
+    },
+    {
+      "carrier": "yurtici",
+      "number": "123 456/789",
+      "expected": null,
+      "name": "yurtici bad character"
+    },
+    {
+      "carrier": "aras",
+      "number": "",
+      "expected": null,
+      "name": "aras empty number"
+    },
+    {
+      "carrier": "aras",
+      "number": "12",
+      "expected": null,
+      "name": "aras too short"
+    },
+    {
+      "carrier": "aras",
+      "number": "123 456/789",
+      "expected": null,
+      "name": "aras bad character"
+    },
+    {
+      "carrier": "ups_tr",
+      "number": "",
+      "expected": null,
+      "name": "ups_tr empty number"
+    },
+    {
+      "carrier": "ups_tr",
+      "number": "12",
+      "expected": null,
+      "name": "ups_tr too short"
+    },
+    {
+      "carrier": "ups_tr",
+      "number": "123 456/789",
+      "expected": null,
+      "name": "ups_tr bad character"
+    },
+    {
+      "carrier": "trendyol_express",
+      "number": "",
+      "expected": null,
+      "name": "trendyol_express empty number"
+    },
+    {
+      "carrier": "trendyol_express",
+      "number": "12",
+      "expected": null,
+      "name": "trendyol_express too short"
+    },
+    {
+      "carrier": "trendyol_express",
+      "number": "123 456/789",
+      "expected": null,
+      "name": "trendyol_express bad character"
+    },
+    {
+      "carrier": "mng",
+      "number": "",
+      "expected": null,
+      "name": "mng empty number"
+    },
+    {
+      "carrier": "mng",
+      "number": "12",
+      "expected": null,
+      "name": "mng too short"
+    },
+    {
+      "carrier": "mng",
+      "number": "123 456/789",
+      "expected": null,
+      "name": "mng bad character"
+    },
+    {
+      "carrier": "ptt",
+      "number": "",
+      "expected": null,
+      "name": "ptt empty number"
+    },
+    {
+      "carrier": "ptt",
+      "number": "12",
+      "expected": null,
+      "name": "ptt too short"
+    },
+    {
+      "carrier": "ptt",
+      "number": "123 456/789",
+      "expected": null,
+      "name": "ptt bad character"
+    },
+    {
+      "carrier": "aras",
+      "number": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expected": null,
+      "name": "aras too long"
+    }
+  ],
+  "accepts": [
+    {
+      "carrier": "yurtici",
+      "number": "1234567890123456",
+      "expected": true
+    },
+    {
+      "carrier": "yurtici",
+      "number": "12345678901234567",
+      "expected": false
+    },
+    {
+      "carrier": "yurtici",
+      "number": "ABC123",
+      "expected": false
+    },
+    {
+      "carrier": "yurtici",
+      "number": "12",
+      "expected": false
+    },
+    {
+      "carrier": "mng",
+      "number": "111111111111111111111111111111",
+      "expected": true
+    },
+    {
+      "carrier": "mng",
+      "number": "1111111111111111111111111111111",
+      "expected": false
+    },
+    {
+      "carrier": "mng",
+      "number": "ABC123",
+      "expected": true
+    },
+    {
+      "carrier": "aras",
+      "number": "ABC123",
+      "expected": true
+    },
+    {
+      "carrier": "aras",
+      "number": "ab",
+      "expected": false
+    },
+    {
+      "carrier": "ups_tr",
+      "number": "1Z999AA10123456784",
+      "expected": true
+    },
+    {
+      "carrier": "ptt",
+      "number": "RR123456789TR",
+      "expected": true
+    }
+  ],
+  "detect": [
+    {
+      "name": "ups 1Z number",
+      "input": "1Z999AA10123456784",
+      "expected": [
+        {
+          "carrier": "ups_tr",
+          "confidence": 85
+        }
+      ]
+    },
+    {
+      "name": "ups with spaces and lower case",
+      "input": "1z 999 aa1 0123456784",
+      "expected": [
+        {
+          "carrier": "ups_tr",
+          "confidence": 85
+        }
+      ]
+    },
+    {
+      "name": "1Z with 17 characters",
+      "input": "1Z999AA1012345678",
+      "expected": []
+    },
+    {
+      "name": "18 characters not starting 1Z",
+      "input": "2Z999AA10123456784",
+      "expected": []
+    },
+    {
+      "name": "S10 with TR",
+      "input": "RR123456789TR",
+      "expected": [
+        {
+          "carrier": "ptt",
+          "confidence": 85
+        }
+      ]
+    },
+    {
+      "name": "S10 with TR, spaces and lower case",
+      "input": "rr 123456789 tr",
+      "expected": [
+        {
+          "carrier": "ptt",
+          "confidence": 85
+        }
+      ]
+    },
+    {
+      "name": "S10 with another country",
+      "input": "RR123456789US",
+      "expected": []
+    },
+    {
+      "name": "S10 with ten digits",
+      "input": "RR1234567890TR",
+      "expected": []
+    },
+    {
+      "name": "S10 needs two letters",
+      "input": "R1123456789TR",
+      "expected": []
+    },
+    {
+      "name": "10 digits",
+      "input": "1234567890",
+      "expected": [
+        {
+          "carrier": "yurtici",
+          "confidence": 30
+        },
+        {
+          "carrier": "aras",
+          "confidence": 20
+        },
+        {
+          "carrier": "surat",
+          "confidence": 15
+        }
+      ]
+    },
+    {
+      "name": "11 digits",
+      "input": "12345678901",
+      "expected": [
+        {
+          "carrier": "yurtici",
+          "confidence": 30
+        },
+        {
+          "carrier": "aras",
+          "confidence": 20
+        },
+        {
+          "carrier": "surat",
+          "confidence": 15
+        }
+      ]
+    },
+    {
+      "name": "12 digits",
+      "input": "123456789012",
+      "expected": [
+        {
+          "carrier": "mng",
+          "confidence": 40
+        },
+        {
+          "carrier": "yurtici",
+          "confidence": 30
+        },
+        {
+          "carrier": "aras",
+          "confidence": 20
+        },
+        {
+          "carrier": "surat",
+          "confidence": 15
+        }
+      ]
+    },
+    {
+      "name": "13 digits",
+      "input": "1234567890123",
+      "expected": [
+        {
+          "carrier": "yurtici",
+          "confidence": 30
+        },
+        {
+          "carrier": "aras",
+          "confidence": 20
+        }
+      ]
+    },
+    {
+      "name": "13 digits starting with 7",
+      "input": "7770000000001",
+      "expected": [
+        {
+          "carrier": "trendyol_express",
+          "confidence": 35
+        },
+        {
+          "carrier": "yurtici",
+          "confidence": 30
+        },
+        {
+          "carrier": "aras",
+          "confidence": 20
+        }
+      ]
+    },
+    {
+      "name": "13 characters starting with 7, not digits",
+      "input": "7ABCDEFGHIJKL",
+      "expected": []
+    },
+    {
+      "name": "14 digits",
+      "input": "12345678901234",
+      "expected": [
+        {
+          "carrier": "yurtici",
+          "confidence": 30
+        }
+      ]
+    },
+    {
+      "name": "16 digits",
+      "input": "1234567890123456",
+      "expected": [
+        {
+          "carrier": "yurtici",
+          "confidence": 30
+        }
+      ]
+    },
+    {
+      "name": "17 digits",
+      "input": "12345678901234567",
+      "expected": []
+    },
+    {
+      "name": "9 digits",
+      "input": "123456789",
+      "expected": []
+    },
+    {
+      "name": "letters only",
+      "input": "ABCDEFGHIJ",
+      "expected": []
+    },
+    {
+      "name": "invalid characters",
+      "input": "12-34",
+      "expected": []
+    },
+    {
+      "name": "empty",
+      "input": "",
+      "expected": []
+    }
+  ]
+}

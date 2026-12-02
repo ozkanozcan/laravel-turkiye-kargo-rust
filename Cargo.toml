@@ -1,0 +1,56 @@
+[package]
+name = "laravel-turkiye-kargo"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+license = "MIT"
+authors = ["Özkan Özcan"]
+description = "OzSuite: Turkish carrier registry, tracking links, tracking number detection, a unified shipment status model and a carrier driver framework for Laravel Rust"
+repository = "https://github.com/ozkanozcan/laravel-turkiye-kargo-rust"
+documentation = "https://docs.rs/laravel-turkiye-kargo"
+readme = "README.md"
+keywords = ["laravel", "kargo", "shipping", "tracking", "ozsuite"]
+categories = ["web-programming", "api-bindings"]
+include = [
+    "src/**",
+    "examples/**",
+    "tests/**",
+    "fixtures/**",
+    "data/**",
+    "database/**",
+    "build.rs",
+    "Cargo.toml",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+]
+
+[features]
+default = ["laravel"]
+# The Laravel Rust integration: config section, models, migrations, service, `kargo:track` command, event, validation
+# rule and service provider. The framework's `database` feature does not compile without a backend in 0.1.4, so this
+# enables the SQLite backend (also used by the tests). An application enables its own backend on `laravel-rust`.
+laravel = ["dep:laravel-rust", "dep:tracing", "laravel-rust/database-sqlite"]
+database-postgres = ["laravel", "laravel-rust/database-postgres"]
+database-mysql = ["laravel", "laravel-rust/database-mysql"]
+
+[dependencies]
+laravel-rust = { version = "0.1", default-features = false, optional = true }
+async-trait = "0.1"
+# The same jiff major version as laravel-rust, so `laravel::time::Timestamp` is `jiff::Timestamp`.
+jiff = { version = "1", features = ["serde"] }
+rust_decimal = { version = "1", features = ["serde-str"] }
+serde = { version = "1", features = ["derive"] }
+thiserror = "2"
+tracing = { version = "0.1", optional = true }
+
+[dev-dependencies]
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt"] }
+
+[[example]]
+name = "plain"
+
+[[example]]
+name = "app"
+required-features = ["laravel"]

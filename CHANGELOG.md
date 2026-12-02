@@ -1,0 +1,24 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project follows
+[Semantic Versioning](https://semver.org/) (0.x releases may change the API between minor versions).
+
+## [0.1.0] - 2026-12-02
+
+First release, the Rust counterpart of the PHP package `ozkanozcan/laravel-turkiye-kargo`.
+
+### Added
+
+- Carrier registry (`Carrier`): Yurtiçi, Aras, MNG (DHL eCommerce Türkiye), PTT, Sürat, UPS Türkiye, HepsiJET, Kolay
+  Gelsin, Sendeo and Trendyol Express, with names, websites and API driver status (`planned` for all).
+- `tracking_url`: public tracking links, only for pages verified on the carriers' own sites (`data/SOURCES.md`), with
+  `prefill = false` for pages that take the number through a form.
+- `detect`: conservative tracking number detection that returns several candidates with a confidence.
+- `ShipmentStatus` with English and Turkish labels, `TrackingEvent`, `Tracking`.
+- Driver framework: `CarrierDriver` with optional `create_shipment`, `label`, `track`, `cancel` and `quote`,
+  `Capabilities`, request and response types with `rust_decimal` money, and `FakeDriver`.
+- Laravel Rust integration (`laravel` feature): `KargoConfig`, `shipments` and `shipment_events` migrations and models,
+  `KargoService`, the `ShipmentStatusChanged` event, the scheduled `kargo:track` command, the `TrackingNumber`
+  validation rule and `KargoServiceProvider`.
+- `fixtures/tracking.json`, shared with the PHP package.
