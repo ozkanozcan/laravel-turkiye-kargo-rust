@@ -43,8 +43,8 @@ its schedule. Create the tables:
 laravel migrate
 ```
 
-The crate needs a database backend. It enables `database-sqlite` on `laravel-rust`; enable your own backend on
-`laravel-rust` in your application, or use the `database-postgres` / `database-mysql` features of this crate. The
+The crate needs a database backend: the default `sqlite` feature, or `postgres` / `mysql` with
+`default-features = false` (see Feature flags). The
 scheduler needs the usual `schedule:run` cron entry.
 
 ## Configuration
@@ -200,9 +200,19 @@ sponsored by any carrier.
 
 | Feature | Default | Enables |
 | --- | --- | --- |
-| `laravel` | yes | The integration: config, models, migrations, service, `kargo:track`, event, validation rule, provider. Also enables the SQLite backend of `laravel-rust`. |
-| `database-postgres` | no | `laravel-rust/database-postgres` |
-| `database-mysql` | no | `laravel-rust/database-mysql` |
+| `laravel` | yes | The integration: config, models, migrations, service, `kargo:track`, event, validation rule, provider. Enables `laravel-rust/database` but no backend. |
+| `sqlite` | yes | `laravel-rust/database-sqlite`. |
+| `postgres` | no | `laravel-rust/database-postgres`. |
+| `mysql` | no | `laravel-rust/database-mysql`. |
+
+`laravel-rust` 0.1.4 does not compile its `database` feature without a backend, so one of `sqlite` (default), `postgres` or
+`mysql` must be on, or you enable a backend on `laravel-rust` yourself. For a PostgreSQL application:
+
+```toml
+laravel-turkiye-kargo = { version = "0.1", default-features = false, features = ["laravel", "postgres"] }
+```
+
+(`database-postgres` and `database-mysql` still work as aliases.)
 
 The core compiles with `--no-default-features`.
 
