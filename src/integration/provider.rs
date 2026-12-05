@@ -19,6 +19,8 @@ use crate::integration::service::KargoService;
 #[derive(Debug, Clone, Copy, Default)]
 pub struct KargoServiceProvider;
 
+::laravel::db::migrations!(fn migrations = "database/migrations");
+
 impl ServiceProvider for KargoServiceProvider {
     fn config(&self, config: &mut Config, env: &Env) {
         config.discover(env!("CARGO_CRATE_NAME"), env);
@@ -27,7 +29,7 @@ impl ServiceProvider for KargoServiceProvider {
     fn register(&self, app: &mut Registrar) {
         let config = app.config().section::<KargoConfig>().clone();
 
-        app.migrations().add(::laravel::db::migrations!("database/migrations"));
+        app.migrations().add(migrations());
 
         app.singleton(async |app| Ok(KargoService::new(app.config().section::<KargoConfig>().clone())));
 
